@@ -5,9 +5,10 @@
 
 ## 环境需求
 * [.NET Core 2.1](https://www.microsoft.com/net)
-* Node.js 包 [uglify-es](https://www.npmjs.com/package/uglify-es) (全局安装或局部安装皆可)
+* npm 包 [uglify-es](https://www.npmjs.com/package/uglify-es) (全局安装或局部安装皆可)
 
 ## 编译
+> 如果希望直接使用编译好的文件, 可以直接跳过此步骤.
 ```powershell
 ./builder/dotnet> dotnet publish -c Release -o publish/
 ```
@@ -18,7 +19,21 @@
 ```
 运行时需要载入配置文件, 路径为`./builder/builder-config.json`, 更换此路径需要修改源代码`.builder/dotnet/Program.cs`.
 ### 配置文件
-*稍后添加*
+默认配置如下:
+```json
+{
+    "preview": "bilibili-evolved.preview.user.js",
+    "offline": "bilibili-evolved.offline.user.js",
+    "previewOffline": "bilibili-evolved.preview-offline.user.js",
+    "master": "bilibili-evolved.user.js",
+    "logoPath": "images/logo.png",
+    "owner": "the1812"
+}
+```
+* `preview`: 预览版源文件, 将以此为基础产生其他三个版本.
+* `offline/previewOffline/master`: 分别指定三个版本的输出文件名.
+* `logoPath`: 指定脚本图标的路径, 将用于离线版构建.
+* `owner`: 如果仓库是Fork过的, 需要更改所有者名称.
 
 ## 附: Visual Studio Code 任务配置参考
 ```json
