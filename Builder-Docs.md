@@ -4,8 +4,8 @@
 构建工具代码位于`./builder/dotnet/`.
 
 ## 环境需求
-* [.NET Core 2.1](https://www.microsoft.com/net)
-* npm 包 [uglify-es](https://www.npmjs.com/package/uglify-es) (全局安装或局部安装皆可)
+* [.NET Core 2.1+](https://www.microsoft.com/net)
+* npm 包 [uglify-es](https://www.npmjs.com/package/uglify-es), [clean-css](https://github.com/jakubpawlowicz/clean-css-cli), [html-minifier](https://www.npmjs.com/package/html-minifier). (全局安装或局部安装皆可)
 
 ## 编译
 > 如果希望直接使用编译好的文件, 可以直接跳过此步骤.
