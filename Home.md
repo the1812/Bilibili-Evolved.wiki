@@ -1,1 +1,1 @@
-Welcome to the Bilibili-Evolved wiki!
+请在右侧的`Pages`中选择要查看的页面.
