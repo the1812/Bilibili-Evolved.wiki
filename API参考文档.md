@@ -3,7 +3,7 @@ Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对�
 以下的内容均为`window.bilibiliEvolved`的属性.
 
 ## `addons`
-附加功能的开放接口, 参见[附加新功能](https://github.com/the1812/Bilibili-Evolved/wiki/%E9%99%84%E5%8A%A0%E6%96%B0%E5%8A%9F%E8%83%BD).
+附加功能的开放接口, 参见[附加新功能](附加新功能).
 
 ## `SpinQuery`
 封装等待相关的静态方法.
