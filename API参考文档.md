@@ -20,10 +20,24 @@ const button = await SpinQuery.condition(() => document.querySelector("button.so
 ```
 ### `SpinQuery.select(query)`
 相当于`SpinQuery.condition(query, it => it !== null && it !== undefined)`, 通常配合`document.querySelector`查询使用.
+
+上面的示例就可以简化为:
+```JavaScript
+// 等待文档中出现匹配button.someClass选择器的元素
+const button = await SpinQuery.select(() => document.querySelector("button.someClass"));
+```
 ### `SpinQuery.any(query)`
 相当于`SpinQuery.condition(query, it => it.length > 0)`, 通常配合jQuery`$`查询使用.
+```JavaScript
+// 等待文档中出现匹配button.someClass选择器的元素
+const $button = await SpinQuery.any(() => $("button.someClass"));
+```
 ### `SpinQuery.count(query)`
 相当于`SpinQuery.condition(query, it => it.length === count)`, 用于精确选择指定个数的元素.
+```JavaScript
+// 等待文档中出现6个匹配.someClass选择器的元素
+const nodeList = await SpinQuery.count(() => document.querySelectorAll(".someClass"), 6);
+```
 ### `SpinQuery.unsafeJquery()`
 相当于`SpinQuery.condition(() => unsafeWindow.$, jquery => jquery !== undefined)`, 用于等待宿主页面的jQuery载入完成.
 > 等待完成后请使用`unsafeWindow.$`访问宿主页面的jQuery, 因为此方法的返回值不保证与`unsafeWindow.$`全等.
@@ -43,6 +57,13 @@ unsafe$(...); // May cause bugs
 
 `selector`为选择元素的选择器, `callback`为满足监听条件时的回调函数, 返回`Observer`的实例数组, 下同.
 > 为方便使用, `callback`函数在开始监听前会先调用一次, 也就是无论监听是否满足, `callback`函数至少会执行一次.
+#### 示例
+```JavaScript
+// 对匹配.someClass选择器的元素监听直接子元素的增删
+const observers = Observer.childList(".someClass", () => console.log("ok"));
+// 停止监听
+observers.forEach(it => it.stop());
+```
 ### `Observer.childListSubtree(selector, callback)`
 监听元素的所有子元素的增删.
 ### `Observer.attributes(selector, callback)`
