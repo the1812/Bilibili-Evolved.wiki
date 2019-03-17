@@ -1,4 +1,7 @@
-Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对象, 其中包含了脚本开放的一些API.
+Bilibili Evolved 的 API 分为 `外部API` 和 `内部API`, 有着不同的调用方式.
+
+# 外部API
+Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对象, 其中包含了脚本的外部API.
 
 以下的内容均为`window.bilibiliEvolved`的属性.
 
@@ -75,6 +78,21 @@ observers.forEach(it => it.stop());
 ### `Observer.videoChange(callback)`
 监听视频页面的视频更改, 此方法异步执行(内部等待视频元素加载), 只需要一个`callback`参数. 
 
+## `Toast`
+在网页左下角推送消息, 需要用户已开启脚本的`显示消息`功能.
+
+### `Toast.show(message, title, duration)`
+显示普通消息(灰色边框), 参数分别为消息内容, 标题和持续时间. 如果省略持续时间, 则持续时间为无限, 下同.
+
+消息内容允许内嵌HTML元素, 其中`<span></span>`和`<a class="link"></a>`会包上一层半透明背景.
+### `Toast.info(message, title, duration)`
+显示提示消息(蓝色边框).
+
+### `Toast.success(message, title, duration)`
+显示成功消息(绿色边框).
+
+### `Toast.error(message, title, duration)`
+显示错误消息(红色边框).
 
 .
 
