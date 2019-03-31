@@ -9,7 +9,7 @@ Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对�
 附加功能的开放接口, 参见[附加新功能](附加新功能).
 
 ## `SpinQuery`
-封装等待相关的静态方法.
+封装等待相关的静态方法. 总共等待15秒, 15秒到后仍未满足等待条件, 则返回null.
 ### `SpinQuery.condition(query, condition)`
 返回一个`Promise`, 等待某一条件达成后再执行代码, 通常用于等待页面中延迟加载的元素出现.
 
@@ -29,6 +29,7 @@ const button = await SpinQuery.condition(() => document.querySelector("button.so
 // 等待文档中出现匹配button.someClass选择器的元素
 const button = await SpinQuery.select(() => document.querySelector("button.someClass"));
 ```
+
 ### `SpinQuery.any(query)`
 相当于`SpinQuery.condition(query, it => it.length > 0)`, 通常配合jQuery`$`查询使用.
 ```JavaScript
