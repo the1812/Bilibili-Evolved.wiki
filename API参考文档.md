@@ -22,12 +22,16 @@ Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对�
 const button = await SpinQuery.condition(() => document.querySelector("button.someClass"), it => it !== null);
 ```
 ### `SpinQuery.select(query)`
-相当于`SpinQuery.condition(query, it => it !== null && it !== undefined)`, 通常配合`document.querySelector`查询使用.
+相当于`SpinQuery.condition(query, it => it !== null && it !== undefined)`. 等待某一元素不为`null`或`undefined`.
 
 上面的示例就可以简化为:
 ```JavaScript
 // 等待文档中出现匹配button.someClass选择器的元素
 const button = await SpinQuery.select(() => document.querySelector("button.someClass"));
+```
+由于`document.querySelector`经常在这里使用, 所以还可以有一种特殊写法:
+```JavaScript
+const button = await SpinQuery.select("button.someClass");
 ```
 
 ### `SpinQuery.any(query)`
