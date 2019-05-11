@@ -140,6 +140,7 @@ Ajax.addEventListener("beforeOpen", (callback, url) => console.log("请求URL:" 
 
 ## `DoubleClickEvent`
 处理双击事件, 两次点击的时间间隔小于0.2秒即视为双击.
+
 构造函数接受两个参数, 第一个为双击发生时的事件回调, 第二个(可选)为单击发生时的事件回调.
 
 示例:
@@ -152,6 +153,7 @@ doubleClick.unbind(element); // 取消监听
 
 ## `addSettingsListener(key, callback)`
 添加对脚本设置更改的监听.
+
 `key`为设置的标识符, 可在`client/settings.js`里的`settings`对象里找到所有可用的标识符.
 `callback`为监听回调, 参数依次为新值和旧值.
 
@@ -175,6 +177,7 @@ raiseEvent(document.querySelector(".xxx"), "change"); // 触发change事件
 加载一个延迟载入的面板(指需要鼠标首次经过某个地方才会加载面板), 此方法会触发`mouseover`和`mouseout`事件迫使面板完成加载.
 返回`Promise`, 在面板加载后完成.
 `selector`为选择器, 会对选择到的元素触发上述两个事件.
+
 例如播放器里的弹幕设置面板就属于这样的面板, 需要对里面的东西进行操作之前得用这个方法把面板加载好.
 ```JavaScript
 await loadLazyPanel(".bilibili-player-video-danmaku-setting");
@@ -182,6 +185,7 @@ await loadLazyPanel(".bilibili-player-video-danmaku-setting");
 
 ## `fixed(number, precision = 1)`
 对小数四舍五入, `number`为要操作的数字, `precision`为保留几位小数, 默认为1.
+
 注意返回的是字符串不是数字类型.
 
 ## `isEmbeddedPlayer()`
@@ -192,6 +196,7 @@ await loadLazyPanel(".bilibili-player-video-danmaku-setting");
 
 ## `theWorld(waitTime)`
 在一定时间后~~停止页面的时间流动~~进入调试模式(`debugger`语句).
+
 `waitTime`为要等待的时间(毫秒), 默认值为0.
 
 ## `monkeyInfo`
@@ -207,6 +212,13 @@ settings.useDarkStyle = true; // 启用夜间模式
 ```
 
 # 内部API
+内部API是脚本功能模块在内部互相调用时用到的一些API, 它们与特定的模块相关联.
+
+例如ASS弹幕转换器属于`danmakuConverter`模块, 要使用里面的`DanmakuConverter`类, 需要执行:
+```JavaScript
+const { DanmakuConverter } = await bilibiliEvolved.resources.importAsync("danmakuConverter");
+```
+> 所有的模块定义可以在`client/resource-manifest.js`中浏览.
 .
 
 .
