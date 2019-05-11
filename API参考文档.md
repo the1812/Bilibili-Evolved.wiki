@@ -9,7 +9,7 @@ Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对�
 附加功能的开放接口, 参见[附加新功能](附加新功能).
 
 ## `SpinQuery`
-封装等待相关的静态方法. 总共等待15秒, 15秒到后仍未满足等待条件, 则返回null.
+封装等待相关的静态方法. 总共等待15秒, 15秒到后仍未满足等待条件, 则返回null. (在 issue #98 提出后, 这个等待过程不会在页面挂在后台的时候运行)
 ### `SpinQuery.condition(query, condition)`
 返回一个`Promise`, 等待某一条件达成后再执行代码, 通常用于等待页面中延迟加载的元素出现.
 
@@ -29,7 +29,7 @@ const button = await SpinQuery.condition(() => document.querySelector("button.so
 // 等待文档中出现匹配button.someClass选择器的元素
 const button = await SpinQuery.select(() => document.querySelector("button.someClass"));
 ```
-由于`document.querySelector`经常在这里使用, 所以还可以有一种特殊写法:
+由于`document.querySelector`经常在这里使用, 所以还可以有一种特殊的简化写法, 即当传入字符串时, `SpinQuery`会自动将其作为`document.querySelector`的参数:
 ```JavaScript
 const button = await SpinQuery.select("button.someClass");
 ```
@@ -99,6 +99,60 @@ observers.forEach(it => it.stop());
 ### `Toast.error(message, title, duration)`
 显示错误消息(红色边框).
 
+## `Ajax`
+封装一些常用的AJAX请求方法.
+
+### `Ajax.getText(url)`
+从`url`下载文本, 返回相应的`Promise`. (下面都是返回`Promise`)
+```JavaScript
+const text = await Ajax.getText("https://23333.com");
+```
+
+### `Ajax.getTextWithCredentials(url)`
+也是下载文本, 但下载时还会附带用户信息, 用于需要验证用户身份的请求, 如获取视频下载链接时服务器就会需要确定用户信息来返回对应的清晰度.
+
+下面带有`WithCredentials`的方法含义与此相同.
+
+### `Ajax.postText(url, body)/Ajax.postTextWithCredentials(url, body)`
+向`url`发送POST请求, POST的内容由`body`指定(会直接传入`XMLHttpRequest.send()`方法中).
+
+### 更换GET请求时的返回类型
+上述两个GET方法返回的都是字符串, 如果需要`Blob`或`JSON对象`, 可以把方法里的`Text`换成`Blob`或`Json`, 如:
+```JavaScript
+const json = await Ajax.getJson("https://23333.com");
+```
+
+### `Ajax.addEventListener(type, handler)/Ajax.removeEventListener(type, handler)`
+添加或移除对AJAX请求事件的监听, `type`的取值有: (不区分大小写)
+- beforeOpen/afterOpen
+- beforeOnReadyStateChange/afterOnReadyStateChange
+- beforeOnLoad/afterOnLoad
+- beforeSend/afterSend
+对应的均为`XMLHttpRequest`的相应事件, `before/after`前缀表示在此之前或之后触发事件.
+
+`handler`参数为事件回调, 函数内`this`将设为对应的`XMLHttpRequest`对象, 参数与原事件的参数相同.
+
+## `DoubleClickEvent`
+处理双击事件, 两次点击的时间间隔小于0.2秒即视为双击.
+构造函数接受两个参数, 第一个为双击发生时的事件回调, 第二个(可选)为单击发生时的事件回调.
+
+示例:
+```JavaScript
+const doubleClick = new DoubleClickEvent(() => {console.log("双击")}, () => {console.log("单击")});
+const element = document.querySelector(".xxx");
+doubleClick.bind(element); // 开始在element元素上监听双击事件
+doubleClick.unbind(element); // 取消监听
+```
+
+## `addSettingsListener(key, callback)/removeSettingsListener(key, callback)`
+添加或移除对脚本设置更改的监听.
+`key`为设置的标识符, 可在`client/settings.js`里的`settings`对象里找到所有可用的标识符.
+`callback`为监听回调, 参数依次为新值和旧值.
+
+示例:
+```JavaScript
+addSettingsListener("useDarkStyle", value => console.log("夜间模式设定已更改为" + value));
+```
 .
 
 .
