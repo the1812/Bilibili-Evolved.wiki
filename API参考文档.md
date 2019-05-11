@@ -132,6 +132,12 @@ const json = await Ajax.getJson("https://23333.com");
 
 `handler`参数为事件回调, 函数内`this`将设为对应的`XMLHttpRequest`对象, 参数与原事件的参数相同.
 
+示例:
+```JavaScript
+// 在`XMLHttpRequest`进行`open`之前记录请求URL
+Ajax.addEventListener("beforeOpen", (callback, url) => console.log("请求URL:" + url));
+```
+
 ## `DoubleClickEvent`
 处理双击事件, 两次点击的时间间隔小于0.2秒即视为双击.
 构造函数接受两个参数, 第一个为双击发生时的事件回调, 第二个(可选)为单击发生时的事件回调.
@@ -168,7 +174,11 @@ raiseEvent(document.querySelector(".xxx"), "change"); // 触发change事件
 ## `loadLazyPanel(selector)`
 加载一个延迟载入的面板(指需要鼠标首次经过某个地方才会加载面板), 此方法会触发`mouseover`和`mouseout`事件迫使面板完成加载.
 返回`Promise`, 在面板加载后完成.
+`selector`为选择器, 会对选择到的元素触发上述两个事件.
 例如播放器里的弹幕设置面板就属于这样的面板, 需要对里面的东西进行操作之前得用这个方法把面板加载好.
+```JavaScript
+await loadLazyPanel(".bilibili-player-video-danmaku-setting");
+```
 
 ## `fixed(number, precision = 1)`
 对小数四舍五入, `number`为要操作的数字, `precision`为保留几位小数, 默认为1.
