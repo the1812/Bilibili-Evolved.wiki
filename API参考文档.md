@@ -144,15 +144,59 @@ doubleClick.bind(element); // 开始在element元素上监听双击事件
 doubleClick.unbind(element); // 取消监听
 ```
 
-## `addSettingsListener(key, callback)/removeSettingsListener(key, callback)`
-添加或移除对脚本设置更改的监听.
+## `addSettingsListener(key, callback)`
+添加对脚本设置更改的监听.
 `key`为设置的标识符, 可在`client/settings.js`里的`settings`对象里找到所有可用的标识符.
 `callback`为监听回调, 参数依次为新值和旧值.
+
+可以用`removeSettingsListener(key, callback)`取消监听.
 
 示例:
 ```JavaScript
 addSettingsListener("useDarkStyle", value => console.log("夜间模式设定已更改为" + value));
 ```
+
+## `logError(error)`
+向控制台输出错误信息, 并在页面也弹出错误消息提示(如果用户没有禁用`显示消息`的话). 如果`error`是一个`Error`对象, 则还会输出它的堆栈.
+
+## `raiseEvent(element, eventName)`
+在某一元素上触发事件:
+```JavaScript
+raiseEvent(document.querySelector(".xxx"), "change"); // 触发change事件
+```
+
+## `loadLazyPanel(selector)`
+加载一个延迟载入的面板(指需要鼠标首次经过某个地方才会加载面板), 此方法会触发`mouseover`和`mouseout`事件迫使面板完成加载.
+返回`Promise`, 在面板加载后完成.
+例如播放器里的弹幕设置面板就属于这样的面板, 需要对里面的东西进行操作之前得用这个方法把面板加载好.
+
+## `fixed(number, precision = 1)`
+对小数四舍五入, `number`为要操作的数字, `precision`为保留几位小数, 默认为1.
+注意返回的是字符串不是数字类型.
+
+## `isEmbeddedPlayer()`
+判断当前页面是不是嵌入的播放器.
+
+## `isIframe()`
+判断当前页面是不是作为`<iframe>`嵌入的.
+
+## `theWorld(waitTime)`
+在一定时间后~~停止页面的时间流动~~进入调试模式(`debugger`语句).
+`waitTime`为要等待的时间(毫秒), 默认值为0.
+
+## `monkeyInfo`
+脚本管理器提供的`GM_info`对象.
+
+## `monkeyApis`
+脚本管理器提供的API.
+
+## `settings`
+脚本的设置对象, 对上面的一级属性赋值可以改变设置.
+```JavaScript
+settings.useDarkStyle = true; // 启用夜间模式
+```
+
+# 内部API
 .
 
 .
