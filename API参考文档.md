@@ -218,7 +218,76 @@ settings.useDarkStyle = true; // 启用夜间模式
 ```JavaScript
 const { DanmakuConverter } = await bilibiliEvolved.resources.importAsync("danmakuConverter");
 ```
-> 所有的模块定义可以在`client/resource-manifest.js`中浏览.
+> 所有的模块名称可以在`client/resource-manifest.js`中浏览
+
+以下是含有内部API的模块:
+
+## debounce
+函数防抖, 原地址为 [https://github.com/component/debounce/](https://github.com/component/debounce/)
+
+示例: (导入基本都是这个格式, 下面除了特殊情况就不写了, 直接写用法)
+```JavaScript
+const { debounce } = await bilibiliEvolved.resources.importAsync("debounce");
+const func = () => console.log("hello world");
+const range = document.querySelector("input.range");
+range.addEventListener("change", debounce(func, 300)); // 在300ms的期间内只执行一次func
+```
+
+## downloadAudio
+导出了音频下载器`AudioDownloader`.
+```JavaScript
+const downloader = new AudioDownloader();
+// 进度更新回调
+downloader.progress = progress => text.innerHTML = `${Math.round(progress)}%`;
+// 音频ID
+downloader.sid = document.URL.match(/bilibili\.com\/audio\/au([\d]+)/)[1];
+// 下载得到Blob对象
+const blob = await downloader.download();
+```
+
+## medalHelper
+直播间勋章和头衔操作.
+导出了3个类:
+- `Badge`: 勋章/头衔的基类 (貌似用不着这个)
+- `Medal`: 勋章
+- `Title`: 头衔
+```JavaScript
+// 获取勋章列表
+const medals = await Medal.getList();
+// 佩戴第一个勋章
+const [medal] = medals;
+const result = await medal.activate(); // 返回值为true表示成功, false表示失败
+// Title的用法跟Medal一样的
+```
+
+## danmakuConverter
+弹幕转换器, 导出了`DanmakuConverter`类.
+
+```JavaScript
+const converter = new DanmakuConverter(config); // 初始化转换器, config为转换设置, 下述
+const assDocument = converter.convertToAssDocument(xml); // 转换为ass文档, 假设XML弹幕内容在xml变量里了
+const ass = assDocument.generateAss(); // 生成ass文本
+```
+
+DanmakuConverter 需要接收一个配置对象, 有以下属性:
+- `title`: 视频标题
+- `font`: 弹幕字体
+- `alpha`: 弹幕透明度(0~1)
+- `duration`: 弹幕持续时间, 是一个函数, 参数为弹幕信息, 可以根据不同类型的弹幕使用不同的持续时间. 例如`duration: danmaku => if (danmaku.type === 4 || danmaku.type === 5){ return 4; } else { return 6; }`, 顶端底端弹幕4秒时间, 其他6秒. `danmaku.type`对应值可以在`video/danmaku-converter/danmaku-converter.md`里找到.
+- `blockTypes`: 数组, 指定要屏蔽的弹幕类型, 例如`[7, 8]`屏蔽高级弹幕.
+- `resolution`: 视频的分辨率, 例如`{ x: 1920, y: 1080 }`.
+- `bold`: 是否使用粗体
+- `bottomMarginPercent`: 滚动弹幕在下方预留的空间, 这部分空间将禁止滚动弹幕出现, 可以防止挡住字幕之类的. 单位是百分比, 例如`0.15`预留15%的空间.
+
+## title
+导出了`getFriendlyTitle`函数, 能够获取标题.
+
+```JavaScript
+const title = getFriendlyTitle(); // 得到当前视频/直播间/番剧的标题
+const title2 = getFriendlyTitle(false); // 传入false来表示不需要带上分P的标题
+```
+
+## videoInfo
 .
 
 .
