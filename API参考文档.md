@@ -256,7 +256,9 @@ const blob = await downloader.download();
 const medals = await Medal.getList();
 // 佩戴第一个勋章
 const [medal] = medals;
-const result = await medal.activate(); // 返回值为true表示成功, false表示失败
+let result = await medal.activate(); // 返回值为true表示成功, false表示失败
+// 卸下这个勋章
+result = await medal.deactivate();
 // Title的用法跟Medal一样的
 ```
 
