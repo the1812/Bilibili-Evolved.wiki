@@ -225,7 +225,7 @@ const { DanmakuConverter } = await bilibiliEvolved.resources.importAsync("danmak
 ## debounce
 函数防抖, 原地址为 [https://github.com/component/debounce/](https://github.com/component/debounce/)
 
-示例: (导入基本都是这个格式, 下面除了特殊情况就不写了, 直接写用法)
+示例:
 ```JavaScript
 const { debounce } = await bilibiliEvolved.resources.importAsync("debounce");
 const func = () => console.log("hello world");
@@ -235,11 +235,14 @@ range.addEventListener("change", debounce(func, 300)); // 在300ms的期间内�
 
 ## downloadAudio
 导出了音频下载器`AudioDownloader`.
+
+示例: (导入基本都是这个格式, 下面除了特殊情况就不写了, 直接写用法)
 ```JavaScript
+const { AudioDownloader } = await bilibiliEvolved.resources.importAsync("downloadAudio");
 const downloader = new AudioDownloader();
-// 进度更新回调
+// 设置进度更新回调
 downloader.progress = progress => text.innerHTML = `${Math.round(progress)}%`;
-// 音频ID
+// 从网址拿到音频的ID
 downloader.sid = document.URL.match(/bilibili\.com\/audio\/au([\d]+)/)[1];
 // 下载得到Blob对象
 const blob = await downloader.download();
@@ -290,10 +293,65 @@ const title2 = getFriendlyTitle(false); // 传入false来表示不需要带上�
 ```
 
 ## videoInfo
-.
+导出了3个类: `VideoInfo`, `BangumiInfo`, `DanmakuInfo`, 分别用来查询视频, 番剧, 弹幕的信息.
 
-.
+### `VideoInfo`
+根据av号查询视频信息.
+```JavaScript
+const info = new VideoInfo(107); // 构造器需要传入av号
+await info.fetchInfo(); // 查询信息
+```
+查询完后, 对象会有以下属性可供查阅:
+- cid: 视频的cid, 下载视频或者弹幕的时候都有用
+- pageCount: 分P数
+- coverUrl: 封面的链接
+- tagId: 视频的分类ID
+- tagName: 分类名称
+- title: 标题
+- description: 描述
+- up: 视频的UP主信息, 是一个对象:
+  - uid: 用户ID
+  - name: 名称
+  - faceUrl: 头像链接
+- pages: 视频的分P信息, 是一个数组, 其中每一项都是一个对象:
+  - cid: 当前P的cid
+  - title: 标题
+  - pageNumber: 第几P
 
-.
+### `DanmakuInfo`
+根据cid查询弹幕信息.
+```JavaScript
+const info = new DanmakuInfo(233333); // 构造器需要传入cid
+await info.fetchInfo(); // 查询弹幕
+```
+查询完后, 对象会有以下属性可供查阅:
+- rawXML: 弹幕的原始XML文本
+- xml: 弹幕XML根元素对应的document对象
+- danmakus: 弹幕对象数组, 其中每一项的结构为:
+  - text: 弹幕内容
+  - p: 弹幕的原始属性
 
-咕咕咕
+另外, 调用`VideoInfo`的`fetchDanmaku`方法可以直接下载那个视频的弹幕:
+```JavaScript
+await videoInfo.fetchDanmaku();
+// 下载后danmaku属性就是一个DanmakuInfo对象
+console.log(videoInfo.danmaku.rawXML);
+```
+
+### `BangumiInfo`
+根据ep号查询番剧信息.
+```JavaScript
+const info = new BangumiInfo(233333); // 构造器需要传入ep号
+await info.fetchInfo(); // 查询番剧信息
+```
+查询完后, 对象会有以下属性可供查阅:
+- title: 番剧标题
+- cover: 番剧封面链接
+- squareCover: 方形封面的链接
+- aid: 第一集的av号
+- cid: 第一集的cid
+- videos: 每集信息的数组, 其中每一项的结构为:
+  - title: 标题
+  - aid: av号
+  - cid: cid
+  - info: 那集对应的`VideoInfo`对象, 会自动调用`fetchInfo`查询好信息
