@@ -9,7 +9,8 @@ Bilibili Evolved 载入后, 会在浏览器里设定`window.bilibiliEvolved`对�
 附加功能的开放接口, 参见[附加新功能](附加新功能).
 
 ## `SpinQuery`
-封装等待相关的静态方法. 总共等待15秒, 15秒到后仍未满足等待条件, 则返回null. (在 issue #98 提出后, 这个等待过程在页面挂在后台的时候虽然会运行但不计入15秒限时中)
+封装等待相关的静态方法. 总共等待15秒, 15秒到后仍未满足等待条件, 则返回`null`. (如果页面挂在后台, 虽然会运行但不计入15秒限时中)
+
 ### `SpinQuery.condition(query, condition)`
 返回一个`Promise`, 等待某一条件达成后再执行代码, 通常用于等待页面中延迟加载的元素出现.
 
@@ -64,13 +65,16 @@ unsafe$(...); // May cause bugs
 监听元素的直接子元素的增删.
 
 `selector`为选择元素的选择器, `callback`为满足监听条件时的回调函数, 返回`Observer`的实例数组, 下同.
-> 为方便使用, `callback`函数在开始监听前会先调用一次, 也就是无论监听是否满足, `callback`函数至少会执行一次.
+> 为方便使用, `callback`函数在开始监听前会先调用一次, records参数是1个空数组, 也就是无论监听是否满足, `callback`函数至少会执行一次.
 #### 示例
 ```JavaScript
 // 对匹配.someClass选择器的元素监听直接子元素的增删
-const observers = Observer.childList(".someClass", () => console.log("ok"));
+const observer1 = Observer.childList('.someClass', () => console.log('ok'))
+// 对已有的元素(Element)监听直接子元素的增删
+const someElement = document.querySelector('.someClass')
+const observer2 = Observer.childList(someElement, () => console.log('ok'))
 // 停止监听
-observers.forEach(it => it.stop());
+observer1.stop()
 ```
 ### `Observer.childListSubtree(selector, callback)`
 监听元素的所有子元素的增删.
@@ -81,7 +85,7 @@ observers.forEach(it => it.stop());
 ### `Observer.all(selector, callback)`
 监听元素及其所有子元素的属性更改和增删.
 ### `Observer.videoChange(callback)`
-监听视频页面的视频更改, 此方法异步执行(内部等待视频元素加载), 只需要一个`callback`参数. 
+监听视频页面的视频更改, 此方法异步执行(内部等待视频元素加载), 只需要一个`callback`参数.
 
 ## `Toast`
 在网页左下角推送消息, 需要用户已开启脚本的`显示消息`功能.
@@ -354,4 +358,4 @@ await info.fetchInfo(); // 查询番剧信息
   - title: 标题
   - aid: av号
   - cid: cid
-  - info: 那集对应的`VideoInfo`对象, 会自动调用`fetchInfo`查询好信息
+  - info: 那集对应的`VideoInfo`对象, 会自动调用`fetchInfo`查询好信息c
