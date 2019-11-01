@@ -358,4 +358,4 @@ await info.fetchInfo(); // 查询番剧信息
   - title: 标题
   - aid: av号
   - cid: cid
-  - info: 那集对应的`VideoInfo`对象, 会自动调用`fetchInfo`查询好信息c
+  - info: 那集对应的`VideoInfo`对象, 会自动调用`fetchInfo`查询好信息
